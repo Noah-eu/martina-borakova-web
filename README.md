@@ -47,7 +47,9 @@ Typické úpravy:
 ## 🔒 Soukromí a cookies
 
 - Web nepoužívá cookies
-- Neobsahuje analytiku ani trackovací nástroje
+- Reklamní odkazy používají ?v=a pro Prahu a ?v=b pro online. Pouze po dobrovolném zaškrtnutí se při prvním kliknutí na SMS, e-mail či telefon odešle na stejný web požadavek HEAD bez těla, cookies, parametrů a referreru. Žádné identifikátory návštěvníků se nevytvářejí. Hosting standardně zpracovává technické údaje požadavku včetně IP adresy.
+- V Netlify Observability vyberte produkční doménu, metodu HEAD a cestu /count/a.txt nebo /count/b.txt. Počty zahrnují jen část kliknutí. Znovunačtení stránky umožní další započítání. Z údajů nelze vyčíst odeslání zprávy ani rezervaci.
+- Na náhledu lze zkontrolovat obě mobilní varianty na /tests/mobile.html.
 - Neobsahuje kontaktní formulář (zatím)
 
 ---

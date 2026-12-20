@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
   <title>Psycholožka v Praze 3 a online terapie | Martina Boráková</title>
   <meta name="description" content="Individuální psychoterapie v Praze 3 u metra Želivského a online terapie pro celou ČR. Od 16 let, 1 500 Kč za 50 minut. Napište mi SMS nebo e-mail." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -377,6 +378,11 @@
       text-transform: uppercase;
     }
 
+    .copy .eyebrow { color: var(--rose-deep); font-size: .88rem; line-height: 1.5; font-weight: 800; }
+    .copy .availability { font-size: 1.08rem; margin-bottom: 14px; color: var(--rose-deep); font-weight: 800; }
+    .count-opt { display: block; font-size: .88rem; color: var(--muted); margin: -10px 0 20px; cursor: pointer; }
+    .count-opt input { accent-color: var(--rose-deep); vertical-align: middle; width: 18px; height: 18px; }
+    .count-opt[hidden] { display: none; }
     .cta-row {
       display: flex;
       flex-wrap: wrap;
@@ -554,7 +560,12 @@
         right: -4px;
       }
 
-      h1 { font-size: clamp(2.5rem, 12.5vw, 4.5rem); }
+      h1 { font-size: clamp(2rem, 11vw, 4.5rem); }
+      .copy .eyebrow { font-size: .8rem; }
+      .copy { min-width: 0; }
+      .copy .availability { font-size: 1rem; }
+      .cta-button { font-size: .94rem; padding: 10px 12px; }
+      .cta-row { column-gap: 8px; }
       .copy p { font-size: 1.08rem; }
       h2 { font-size: clamp(2.5rem, 13vw, 3.7rem); }
     }
@@ -574,17 +585,23 @@
         </div>
 
         <div class="copy">
-          <p class="eyebrow">Mgr. Martina Boráková · psycholožka</p>
+          <p class="eyebrow">Mgr. Martina Boráková · psycholožka s 10 lety praxe</p>
           <h1>Psychoterapie</h1>
 
+          <p class="availability">Přijímám nové klienty od 16 let.</p>
           <div class="cta-row">
             <a class="cta-button" href="sms:+420777553772">Napsat SMS</a>
             <a class="cta-button cta-secondary" href="mailto:borakova.martina@seznam.cz?subject=Objedn%C3%A1n%C3%AD%20prvn%C3%AD%20konzultace">Napsat e-mail</a>
-            <span class="cta-price">1&nbsp;500&nbsp;Kč / 50&nbsp;min</span>
+            <span class="cta-price">1&nbsp;500&nbsp;Kč / 50&nbsp;min.</span>
           </div>
 
+          <label class="count-opt" hidden>
+            <input type="checkbox" autocomplete="off" />
+            Souhlasím se započítáním kliknutí na kontakt pro vyhodnocení reklamy. Bez cookies a bez obsahu zprávy.
+          </label>
+
           <p class="lead">
-            Nabízím individuální <a href="#terapie-praha-3">psychoterapii v Praze&nbsp;3</a> na Vinohradech, kousek od metra Želivského. Pokud dáváte přednost setkáním na dálku, <a href="#online-terapie">online terapie</a> je dostupná odkudkoli z České republiky. Obrátit se na mě můžete, pokud prožíváte úzkosti, strachy, depresi, poruchy spánku, psychosomatické potíže, nízké sebevědomí, nadměrný stres či vyhoření nebo se nacházíte v životní, vztahové či pracovní krizi.
+            Nabízím individuální <a href="#terapie-praha-3">psychoterapii v Praze&nbsp;3</a> na Vinohradech, kousek od metra Želivského. Pokud dáváte přednost setkáním na dálku, <a href="#online-terapie">online terapie</a> je dostupná odkudkoli z České republiky. <span>Obrátit se na mě můžete, pokud prožíváte úzkosti, strachy, depresi, poruchy spánku, psychosomatické potíže, nízké sebevědomí, nadměrný stres či vyhoření nebo se nacházíte v životní, vztahové či pracovní krizi.</span>
           </p>
 
           <p>
@@ -592,7 +609,7 @@
           </p>
 
           <p>
-            Jsem psycholožka s desetiletou praxí. V terapii se orientuji psychodynamicky a aktuálně jsem frekventantkou výcviku skupinové psychoanalýzy. Mým pracovním nástrojem je klasický terapeutický rozhovor. Přijímám klienty od 16 let.
+            V terapii se orientuji psychodynamicky a aktuálně jsem frekventantkou výcviku skupinové psychoanalýzy. Mým pracovním nástrojem je klasický terapeutický rozhovor.
           </p>
         </div>
       </section>
@@ -631,5 +648,39 @@
       </section>
     </article>
   </main>
+  <script>
+    (() => {
+      const source = new URLSearchParams(location.search).get('v');
+      if (source !== 'a' && source !== 'b') return;
+      const online = source === 'b';
+      document.querySelector('h1').textContent = online ? 'Online terapie' : 'Terapie v Praze 3';
+      if (online) {
+        const lead = document.querySelector('.lead');
+        lead.replaceChildren('Nabízím individuální online psychoterapii po celé České republice. ', lead.querySelector('span'));
+      }
+      const topic = online ? 'online terapii' : 'první sezení v Praze';
+      const message = encodeURIComponent('Dobrý den, mám zájem o ' + topic + '. Jaké termíny máte volné?');
+      const [sms, mail] = document.querySelectorAll('.cta-button');
+      sms.href += '?body=' + message;
+      mail.href = mail.href.split('?')[0] + '?subject=' + encodeURIComponent(online ? 'Online terapie' : 'Terapie v Praze 3') + '&body=' + message;
+      if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+      const opt = document.querySelector('.count-opt');
+      const consent = opt.querySelector('input');
+      consent.checked = false;
+      opt.hidden = false;
+      let counted = false;
+      document.addEventListener('click', event => {
+        if (!event.isTrusted || event.defaultPrevented || counted || !consent.checked) return;
+        const link = event.target.closest('a');
+        if (!link || !['sms:', 'mailto:', 'tel:'].includes(link.protocol)) return;
+        counted = true;
+        // A single, fixed path per campaign. No URL parameters or contact data.
+        fetch('/count/' + source + '.txt', {
+          method: 'HEAD', credentials: 'omit', referrerPolicy: 'no-referrer',
+          keepalive: true, cache: 'no-store', mode: 'same-origin'
+        }).catch(() => {});
+      });
+    })();
+  </script>
 </body>
 </html>

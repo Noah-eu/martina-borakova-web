@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Kontrola mobilního rozložení</title>
+<style>body{display:flex;gap:12px;background:#eee}iframe{border:0;flex:none}</style>
+<body>
+<script>
+  if (['localhost','127.0.0.1'].includes(location.hostname) || location.hostname.startsWith('deploy-preview-')) {
+    for (const [width,variant] of [[320,'a'],[390,'b'],[430,'']]) {
+      const frame = document.createElement('iframe');
+      frame.width = width;
+      frame.height = 830;
+      frame.title = width + ' px';
+      frame.src = '../' + (variant ? '?v=' + variant : '');
+      document.body.append(frame);
+    }
+  } else location.replace('/');
+</script>
+</body>
+</html>
