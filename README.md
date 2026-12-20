@@ -54,6 +54,18 @@ Typické úpravy:
 
 ---
 
+## Aktualizace ochrany webu
+
+Netlify načítá pravidla CSP ze souboru `_headers`. Když upravíte vložený JavaScript nebo CSS, přepočítejte otisky z kořene repozitáře a upravte příslušné hodnoty `script-src` nebo `style-src` ve stejném PR. Stačí vestavěné moduly Node.js.
+
+```sh
+node -e "for(const file of ['index.html','tests/mobile.html']) for(const [,tag,body] of require('node:fs').readFileSync(file,'utf8').replace(/\\r\\n?/g,'\\n').matchAll(/<(script|style)>([\\s\\S]*?)<\\/\\1>/g)) console.log(file,tag,'sha256-'+require('node:crypto').createHash('sha256').update(body).digest('base64'))"
+```
+
+V náhledu ověřte hlavní stránku, `/?v=a`, `/?v=b` a `/tests/mobile.html`. Zkontrolujte fotografii, oba nadpisy a odkazy SMS a e-mail. Před sloučením zkontrolujte i případné změny pravidel a oprávnění v souborech `_headers` a `.github/CODEOWNERS`.
+
+---
+
 ## ⚠️ Upozornění
 
 Web neslouží k poskytování krizové intervence.  

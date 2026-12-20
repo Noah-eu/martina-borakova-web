@@ -1,0 +1,8 @@
+# Inline hashes cover index.html and tests/mobile.html, in that order.
+# Recalculate the relevant SHA-256 after editing a script or style block.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-wwqMqdLnzB5mfjsPq0UgID6Ug/hak5pux8+R8F1vcPs=' 'sha256-AUibEp9rAJt9gunuHgO2OEr/kNm948dXzxALsnI6Xs4='; script-src-attr 'none'; style-src 'sha256-3nDHHoq4LkZukcUQUfKSjCN3KOBoNnoDxkFhHpP8o3I=' 'sha256-1mGVCS9ca+6IntDzTbWQKZtdI8pWMiUzbt0qz8+2yc0=' https://fonts.googleapis.com; style-src-attr 'none'; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
